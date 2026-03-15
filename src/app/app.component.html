@@ -2,12 +2,13 @@
   <ion-menu contentId="main-content" type="overlay" class="custom-menu">
     <ion-header>
       <ion-toolbar style="--background: #132440; --color: white;">
-        <ion-title>Navegación</ion-title>
+        <ion-title>Menú</ion-title>
         <ion-buttons slot="end">
-          <ion-button fill="clear" (click)="cerrarMenu()">
-            <ion-icon name="close-outline" style="--color: white;"></ion-icon>
-          </ion-button>
-
+          <ion-menu-toggle auto-hide="false">
+            <ion-button fill="clear">
+              <ion-icon name="close-outline" style="color: white;"></ion-icon>
+            </ion-button>
+          </ion-menu-toggle>
         </ion-buttons>
       </ion-toolbar>
     </ion-header>
@@ -16,76 +17,82 @@
       <!-- Header del menú -->
       <div class="menu-header">
         <div class="app-logo">
-          <div class="logo-icon">
-            <ion-icon name="cash-outline"></ion-icon>
+          <div class="logo-icon cliente">
+            <ion-icon name="flame"></ion-icon>
           </div>
           <div class="app-info">
             <h2>ColGas</h2>
-            <p>Panel Administrativo</p>
+            <p>Tu gas a domicilio</p>
           </div>
         </div>
       </div>
 
       <ion-list class="menu-list">
         <ion-menu-toggle auto-hide="false">
-          <!-- Dashboard -->
 
-
-          <ion-item routerLink="/admin-dashboard" routerLinkActive="selected" detail="false" class="menu-item">
+          <!-- Inicio / Productos -->
+          <ion-item routerLink="/productos" routerLinkActive="selected" detail="false" class="menu-item">
             <div class="menu-item-content">
-              <div class="menu-icon dashboard">
-                <ion-icon name="grid-outline"></ion-icon> <!-- Icono de producto/cubo -->
-              </div>
-              <ion-label>Panel de Control</ion-label>
-            </div>
-          </ion-item>
-
-          <ion-item routerLink="/tabs/productos" routerLinkActive="selected" detail="false" class="menu-item">
-            <div class="menu-item-content">
-              <div class="menu-icon dashboard">
-                <ion-icon name="stats-chart-outline"></ion-icon> <!-- Icono de producto/cubo -->
-              </div>
-              <ion-label>Dashboard</ion-label>
-            </div>
-          </ion-item>
-
-          <!-- Productos -->
-          <ion-item routerLink="/admin/productos" routerLinkActive="selected" detail="false" class="menu-item">
-            <div class="menu-item-content">
-              <div class="menu-icon clients">
-                <ion-icon name="cube-outline"></ion-icon> <!-- Icono de producto/cubo -->
+              <div class="menu-icon home">
+                <ion-icon name="flame-outline" style="color: #3B9797;"></ion-icon>
               </div>
               <ion-label>Productos</ion-label>
             </div>
           </ion-item>
 
-          <!-- Gestión de pedidos -->
-          <ion-item routerLink="/admin/pedidos" routerLinkActive="selected" detail="false" class="menu-item">
+          <!-- Mis Favoritos -->
+          <ion-item routerLink="/favoritos" routerLinkActive="selected" detail="false" class="menu-item">
             <div class="menu-item-content">
-              <div class="menu-icon search">
-                <ion-icon name="clipboard-outline"></ion-icon> <!-- Icono de pedidos/clipboard -->
+              <div class="menu-icon favorites">
+                <ion-icon name="heart" style="color: #BF092F;"></ion-icon>
               </div>
-              <ion-label>Gestión de pedidos</ion-label>
+              <ion-label>Mis Favoritos</ion-label>
             </div>
+            @if (cantidadFavoritos() > 0) {
+              <ion-badge slot="end" class="menu-badge favorites-badge">
+                {{ cantidadFavoritos() }}
+              </ion-badge>
+            }
           </ion-item>
-          <ion-item routerLink="/admin-lista-expreso" routerLinkActive="selected" detail="false" class="menu-item">
+
+          <!-- Mi Carrito -->
+          <ion-item routerLink="/carrito" routerLinkActive="selected" detail="false" class="menu-item">
             <div class="menu-item-content">
-              <div class="menu-icon dashboard">
-                <ion-icon name="car-outline" style="color: #3B9797;"></ion-icon>
+              <div class="menu-icon cart">
+                <ion-icon name="cart-outline" style="color: #16476A;"></ion-icon>
               </div>
-              <ion-label>Gestión de expresos</ion-label>
+              <ion-label>Mi Carrito</ion-label>
+            </div>
+            @if (cantidadCarrito() > 0) {
+              <ion-badge slot="end" class="menu-badge cart-badge">
+                {{ cantidadCarrito() }}
+              </ion-badge>
+            }
+          </ion-item>
+
+          <!-- Historial de Pedidos -->
+          <ion-item routerLink="/historial" routerLinkActive="selected" detail="false" class="menu-item">
+            <div class="menu-item-content">
+              <div class="menu-icon history">
+                <ion-icon name="time-outline" style="color: #666;"></ion-icon>
+              </div>
+              <ion-label>Mis Pedidos</ion-label>
             </div>
           </ion-item>
 
-          <!-- Configuración -->
-          <ion-item routerLink="/configuracion-admin" routerLinkActive="selected" detail="false" class="menu-item">
+          <!-- Separador visual -->
+          <div class="menu-divider"></div>
+
+          <!-- Contacto -->
+          <ion-item routerLink="/contacto" routerLinkActive="selected" detail="false" class="menu-item">
             <div class="menu-item-content">
-              <div class="menu-icon settings">
-                <ion-icon name="settings-outline"></ion-icon> <!-- Este ya está correcto -->
+              <div class="menu-icon contact">
+                <ion-icon name="call-outline" style="color: #3B9797;"></ion-icon>
               </div>
-              <ion-label>Configuración</ion-label>
+              <ion-label>Contacto</ion-label>
             </div>
           </ion-item>
+
         </ion-menu-toggle>
       </ion-list>
 
@@ -93,10 +100,10 @@
       <div class="menu-footer">
         <div class="app-version">
           <ion-icon name="cube-outline"></ion-icon>
-          <span>v1.0.0</span>
+          <span>v 16.23.5</span>
         </div>
         <p class="footer-text">2025 ColGas App</p>
-        <p class="footer-text">© Derechos Reservados al señor Camilo Andres Acosta Hernandez</p>
+        <p class="footer-text">Servicio de gas a domicilio</p>
       </div>
     </ion-content>
   </ion-menu>

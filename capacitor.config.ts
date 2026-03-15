@@ -1,8 +1,8 @@
 import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
-  appId: 'io.ionic.starter',
-  appName: 'colgas-app',
+  appId: 'com.camilo.rappigas',
+  appName: 'RappiGas',
   webDir: 'www',
   server: {
     androidScheme: 'https',
